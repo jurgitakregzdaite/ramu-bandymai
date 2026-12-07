@@ -17,6 +17,8 @@ a{color:inherit;text-underline-offset:.25em}
 a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 header,footer{padding:1.15rem clamp(1.25rem,5vw,5rem);display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .wordmark{font:2rem/1 var(--serif);letter-spacing:.16em;text-decoration:none}
+.header-wordmark{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:.025em;white-space:nowrap}
+.header-wordmark strong{font-weight:700}
 nav{display:flex;flex-wrap:wrap;gap:.45rem clamp(.8rem,3vw,2.1rem);font-size:.9rem}
 nav a{text-decoration:none}nav a:hover{text-decoration:underline}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.03}
@@ -52,7 +54,7 @@ footer h2{font-size:2.8rem}footer a:not(.wordmark){display:block;width:fit-conte
 </style>
 </head>
 <body>
-<header><a class="wordmark" href="#pradzia">RAMU</a><nav aria-label="Pagrindinis meniu"><a href="#darbai">Darbai</a><a href="#apie">Apie Ramunę</a><a href="#pamokos">Pamokos</a><a href="#kontaktai">Susisiekti</a></nav></header>
+<header><a class="wordmark header-wordmark" href="#pradzia" aria-label="Ramūnė Virbickaitė"><span><strong>RAMŪ</strong>NĖ</span> <span>VIRBICKAITĖ</span></a><nav> aria-label="Pagrindinis meniu"><a href="#darbai">Darbai</a><a href="#apie">Apie Ramunę</a><a href="#pamokos">Pamokos</a><a href="#kontaktai">Susisiekti</a></nav></header>
 <main id="pradzia">
 <section class="hero" aria-labelledby="titulas"><img class="hero-photo" src="images/sienos-projektas.jpg" alt="Atmosferinė sienų tapyba namų interjere"><div class="hero-title"><img class="mark" src="images/zenklas.jpg" alt="RAMU logotipas"><h1 id="titulas">RAMU</h1><p>Ramunė Virbickaitė</p></div></section>
 <section class="intro"><h2>Atmosferinė sienų tapyba, paveikslai ant drobės ir originali akcentinė keramika</h2><a class="button" href="#darbai">Peržiūrėti darbus</a></section>
