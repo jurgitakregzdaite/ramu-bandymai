@@ -23,12 +23,13 @@ nav{display:flex;flex-wrap:wrap;gap:.45rem clamp(.8rem,3vw,2.1rem);font-size:.9r
 nav a{text-decoration:none}nav a:hover{text-decoration:underline}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.03}
 h2{font-size:clamp(2.6rem,6vw,5.25rem)}h3{font-size:2.4rem}
-.hero{min-height:clamp(27rem,67vw,48rem);display:grid;place-items:center;background:var(--olive)}
+ .hero{position:relative;min-height:clamp(27rem,67vw,48rem);display:grid;place-items:center;background:var(--olive)}
+.hero::after{content:"";position:absolute;inset:0;background:rgb(255 255 255 / 30%);pointer-events:none}
 .hero h1{width:min(90vw,34rem);aspect-ratio:1;position:relative;overflow:hidden}
 .hero .mark{width:100%;height:auto;position:absolute;top:50%;mask-image:radial-gradient(ellipse 42% 28% at 50% 48%,black 65%,transparent);transform:translateY(-48%)}
 .label{letter-spacing:.13em;text-transform:uppercase;font-size:.88rem;font-weight:600}
-.intro,.lessons{text-align:center;padding:clamp(4rem,9vw,8rem) 1.25rem}
-.intro h2,.lessons h2{max-width:16ch;margin:auto;text-wrap:balance}
+.lessons{text-align:center;padding:clamp(4rem,9vw,8rem) 1.25rem}
+.lessons h2{max-width:16ch;margin:auto;text-wrap:balance}
 .button{display:inline-block;margin-top:1.6rem;border:1px solid currentColor;padding:.75rem 1.4rem;text-decoration:none;font-weight:600}
 .button:hover{background:var(--olive);color:var(--paper)}
 .works{background:var(--cream);padding:clamp(3rem,7vw,6rem) clamp(1.25rem,5vw,5rem)}
@@ -48,22 +49,26 @@ footer h2{font-size:2.8rem}footer a:not(.wordmark){display:block;width:fit-conte
 .ceramic:not(:has(img)){padding:clamp(1.3rem,4vw,3rem);background:var(--paper);display:flex;flex-direction:column;justify-content:center;min-height:17rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+.lessons h3{margin-top:2rem;font-size:clamp(1.7rem,4vw,2.4rem)}
+nav a{white-space:nowrap}
+@media(max-width:820px){header{flex-direction:column}nav{justify-content:center;column-gap:1rem;font-size:.84rem}}
+@media(max-width:380px){nav{column-gap:.6rem;font-size:.77rem}.header-wordmark{font-size:1.28rem}}
 </style>
 </head>
 <body>
-<header><a class="wordmark header-wordmark" href="#pradzia" aria-label="Ramunė Virbickaitė"><span><strong>RAMU</strong>NĖ</span> <span>VIRBICKAITĖ</span></a><nav> aria-label="Pagrindinis meniu"><a href="#darbai">Darbai</a><a href="#apie">Apie Ramunę</a><a href="#pamokos">Pamokos</a><a href="#kontaktai">Susisiekti</a></nav></header>
+<header><a class="wordmark header-wordmark" href="#pradzia" aria-label="Ramunė Virbickaitė"><span><strong>RAMU</strong>NĖ</span> <span>VIRBICKAITĖ</span></a><nav aria-label="Pagrindinis meniu"><a href="#apie">Apie Ramunę</a><a href="#darbai">Darbai</a><a href="#paslaugos">Paslaugos</a><a href="#kontaktai">Susisiekti</a></nav></header>
 <main id="pradzia">
 <section class="hero" aria-labelledby="titulas"><h1 id="titulas"><img class="mark" src="images/zenklas.jpg" alt="RAMU – Ramunė Virbickaitė"></h1></section>
-<section class="intro"><h2>Atmosferinė sienų tapyba, paveikslai ant drobės ir originali akcentinė keramika</h2><a class="button" href="#darbai">Peržiūrėti darbus</a></section>
+<section class="about" id="apie"><img src="images/ramune.jpg" alt="Ramunė Virbickaitė su teptuku prie tapytos sienos" loading="lazy"><div><p class="label">Apie Ramunę</p><h2>Ramunė Virbickaitė</h2><p>Esu tapytoja ir keramikė. Baigiau Vilniaus dailės akademiją ir mokau Širvintų meno mokykloje.</p><p>Kuriu atmosferinę sienų tapybą, paveikslus ant drobės ir originalią akcentinę keramiką.</p><a class="button" href="#darbai">Peržiūrėti darbus</a></div></section>
 <section class="works" id="darbai"><h2>Darbai</h2><div class="gallery">
 <article><img src="images/sienos-projektas.jpg" alt="Ramunė prie tapyto peizažo namų interjere" loading="lazy"><h3>Sienų tapyba</h3><p>Tapyba ant namų interjero sienų. Dėl projekto galite kreiptis iš bet kurios vietovės.</p></article>
 <article class="canvas"><h3>Tapyba ant drobės</h3><p>Dėl paveikslų ir individualių užsakymų kviečiu susisiekti.</p></article>
 <article class="ceramic"><img src="images/keramika.jpg" alt="Apvali keramikos lėkštė su augalų ornamentu" loading="lazy"><h3>Keramika</h3><p>Originali akcentinė keramika ir individualūs užsakymai.</p></article>
 </div></section>
-<section class="about" id="apie"><img src="images/ramune.jpg" alt="Ramunė Virbickaitė su teptuku prie tapytos sienos" loading="lazy"><div><p class="label">Apie Ramunę</p><h2>Ramunė Virbickaitė</h2><p>Esu tapytoja ir keramikė. Baigiau Vilniaus dailės akademiją ir mokau Širvintų meno mokykloje.</p><p>Kuriu atmosferinę sienų tapybą, paveikslus ant drobės ir originalią akcentinę keramiką.</p></div></section>
-<section class="lessons" id="pamokos"><p class="label">Širvintos</p><h2>Tapybos ir keramikos pamokos</h2><p>Pamokos vyksta Širvintose. Galite rinktis individualias arba grupines pamokas.</p><a class="button" href="mailto:ramu@gmail.com?subject=Registracija%20%C4%AF%20pamokas">Registruotis el. paštu</a><a class="tel" href="tel:+37063619887">+370 636 19887</a></section>
+
+<section class="lessons" id="paslaugos"><h2>Paslaugos</h2><h3>Individualūs užsakymai</h3><p>Tapau ant sienų ir drobės, kuriu keramiką pagal užsakymą.</p><h3 id="pamokos">Tapybos ir keramikos pamokos</h3><p>Pamokos vyksta Širvintose. Galite rinktis individualias arba grupines pamokas.</p><a class="button" href="mailto:ramu@gmail.com?subject=Registracija%20%C4%AF%20pamokas">Registruotis el. paštu</a><a class="tel" href="tel:+37063619887">+370 636 19887</a></section>
 </main>
-<footer id="kontaktai"><div><a class="wordmark" href="#pradzia">RAMU</a><p>Ramunė Virbickaitė</p></div><div><h2>Susisiekime</h2><p>Dėl kūrinių, individualių užsakymų ir pamokų.</p><a href="mailto:ramu@gmail.com">ramu@gmail.com</a><a href="tel:+37063619887">+370 636 19887</a></div></footer>
+<footer id="kontaktai"><div><a class="wordmark" href="#pradzia">RAMU</a><p>Ramunė Virbickaitė</p></div><div><h2>Susisiekti</h2><p>Dėl kūrinių, individualių užsakymų ir pamokų.</p><a href="mailto:ramu@gmail.com">ramu@gmail.com</a><a href="tel:+37063619887">+370 636 19887</a></div></footer>
 </body></html>
 
 
