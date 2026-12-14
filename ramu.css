@@ -97,9 +97,9 @@ header nav a{text-underline-offset:.45em}
   filter:brightness(.77);
 }
 .hero-canvas{object-position:center 15%}
-.hero-artist { object-position: 55% 40%; }
+ .hero-artist { object-position: 52% 41%; }
 @media (max-aspect-ratio: 3/4) {
-  .hero-artist { object-position: 46% 40%; }
+  .hero-artist { object-position: 54% 40%; }
 }
 .hero-pause,.hero-pause-label{display:none}
 @media(prefers-reduced-motion:no-preference){
@@ -158,10 +158,10 @@ header nav a{text-underline-offset:.45em}
   24.8%, 100% { transform: translate(.3%, -2.35%) rotate(-.1deg) scale(1.068); }
 }
 @keyframes artist-reveal {
-  0% { transform: translate(-10%, 2%) rotate(-.25deg) scale(1.25); }
-  9% { transform: translate(-8.6%, .85%) rotate(.12deg) scale(1.21); }
-  16% { transform: translate(-7.8%, .26%) rotate(-.06deg) scale(1.19); }
-  24.8%, 100% { transform: translate(-7%, 0) scale(1.16); }
+  0% { transform: translate(10%, 1.4%) rotate(.18deg) scale(1.235); }
+  9% { transform: translate(9%, .75%) rotate(-.1deg) scale(1.205); }
+  16% { transform: translate(8%, .4%) rotate(.05deg) scale(1.18); }
+  24.8%, 100% { transform: translate(7%, 0) scale(1.155); }
 }
 .explore {
   position:absolute;
