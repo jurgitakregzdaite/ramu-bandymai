@@ -86,7 +86,7 @@ header nav a{text-underline-offset:.45em}
   top:50%;
   height:auto;
   transform:translateY(-48%);
-  mask-image:radial-gradient(ellipse 50% 40% at 50% 48%, black 38%, transparent 92%);
+  mask-image:radial-gradient(ellipse 55% 40% at 50% 48%, black 38%, transparent 92%);
 }
 .hero-scene {
   position:absolute;
