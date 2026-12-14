@@ -86,7 +86,7 @@ header nav a{text-underline-offset:.45em}
   top:50%;
   height:auto;
   transform:translateY(-48%);
-  mask-image:radial-gradient(ellipse 55% 40% at 50% 48%, black 38%, transparent 92%);
+  mask-image:radial-gradient(ellipse 50% 40% at 50% 48%, black 38%, transparent 92%);
 }
 .hero-scene {
   position:absolute;
@@ -99,7 +99,7 @@ header nav a{text-underline-offset:.45em}
 .hero-canvas{object-position:center 15%}
 .hero-artist { object-position: 55% 40%; }
 @media (max-aspect-ratio: 3/4) {
-  .hero-artist { object-position: 60% 40%; }
+  .hero-artist { object-position: 46% 40%; }
 }
 .hero-pause,.hero-pause-label{display:none}
 @media(prefers-reduced-motion:no-preference){
@@ -158,10 +158,10 @@ header nav a{text-underline-offset:.45em}
   24.8%, 100% { transform: translate(.3%, -2.35%) rotate(-.1deg) scale(1.068); }
 }
 @keyframes artist-reveal {
-  0% { transform: translate(-4%, 2.4%) rotate(-.25deg) scale(1.19); }
-  9% { transform: translate(-1.75%, .85%) rotate(.12deg) scale(1.115); }
-  16% { transform: translate(-.5%, .26%) rotate(-.06deg) scale(1.067); }
-  24.8%, 100% { transform: translate(.48%, 0) scale(1.025); }
+  0% { transform: translate(-10%, 2%) rotate(-.25deg) scale(1.25); }
+  9% { transform: translate(-8.6%, .85%) rotate(.12deg) scale(1.21); }
+  16% { transform: translate(-7.8%, .26%) rotate(-.06deg) scale(1.19); }
+  24.8%, 100% { transform: translate(-7%, 0) scale(1.16); }
 }
 .explore {
   position:absolute;
