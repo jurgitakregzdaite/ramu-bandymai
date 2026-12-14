@@ -16,8 +16,6 @@ nav a{text-decoration:none}nav a:hover{text-decoration:underline}
 h1,h2,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400;line-height:1.03}
 h1{font-size:clamp(2.6rem,6vw,5.25rem)}h2{font-size:2.4rem}
  .hero{position:relative;min-height:clamp(27rem,67vw,48rem);display:grid;place-items:center;background:#726135}
-.hero h1{width:min(90vw,34rem);aspect-ratio:1;position:relative;overflow:hidden}
-.hero .mark{width:100%;height:auto;position:absolute;top:50%;mask-image:radial-gradient(ellipse 42% 28% at 50% 48%,black 65%,transparent);transform:translateY(-48%)}
 .label{letter-spacing:.13em;text-transform:uppercase;font-size:.88rem;font-weight:600}
 .lessons{text-align:center;padding:clamp(4rem,9vw,8rem) 1.25rem}
 .lessons h1{max-width:16ch;margin:auto;text-wrap:balance}
@@ -66,18 +64,72 @@ header nav a{text-underline-offset:.45em}
   isolation:isolate;
   overflow:hidden;
   height:max(28rem, calc(100svh - 81px));
-  background:radial-gradient(ellipse at 50% 40%, #987aa9, var(--lilac) 62%, #634b74);
 }
-.home .hero h1 {
-  mix-blend-mode:screen;
-  width:min(95vw, 36rem);
-  height:min(75vw, 26rem);
+.hero-slides {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
 }
-.home .mark {
-  filter:grayscale(1) contrast(5);
+.hero-slides h1 {
+  width:min(96vw, 36rem);
+  height:min(78vw, 27rem);
+  position:relative;
+  overflow:hidden;
+}
+.hero-slides .mark {
+  position:absolute;
+  top:50%;
+  height:auto;
+  transform:translateY(-48%);
+  mask-image:radial-gradient(ellipse 55% 40% at 50% 48%, black 38%, transparent 92%);
+}
+.hero-scene {
+  position:absolute;
+  inset:0;
+  height:100%;
+  opacity:0;
+  object-position:50% 32%;
+  filter:brightness(.77);
+}
+.hero-canvas{object-position:center 15%}
+.hero-pause,.hero-pause-label{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .hero-scene{animation:hero-frame 24s infinite both}
+  .hero-mural{animation-delay:5s}
+  .hero-ceramics{animation-delay:11s}
+  .hero-canvas{animation-delay:17s}
+  .hero-pause:checked ~ .hero-slides .hero-scene{animation-play-state:paused}
+  .hero-pause{
+    display:block;
+    position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
+  }
+  .hero-pause-label{
+    display:block;
+    position:absolute;
+    z-index:1;
+    right:clamp(.65rem,2vw,2rem);
+    bottom:1rem;
+    cursor:pointer;
+    padding:.45rem .7rem;
+    color:white;
+    background:#382e24bf;
+    font-size:.75rem;
+  }
+  .hero-pause:focus-visible + .hero-pause-label{outline:2px solid white;outline-offset:3px}
+  .hero-pause:checked + .hero-pause-label::after{content:" ✓"}
+}
+@keyframes hero-frame {
+  0% { opacity:0; transform:scale(1); }
+  6%, 25% { opacity:1; }
+  31%, 100% { opacity:0; transform:scale(1.075); }
 }
 .explore {
   position:absolute;
+  text-shadow:0 1px 5px #342a1e;
   bottom:8%;
   color:white;
   font:500 1.2rem var(--serif);
@@ -117,7 +169,6 @@ header nav a{text-underline-offset:.45em}
 .collection article:nth-child(2) img{object-position:center top}
 .motion-control,.motion-label{display:none}
 @media(prefers-reduced-motion:no-preference){
-  .home .hero h1{animation:mark-entrance 4s cubic-bezier(.22,.61,.36,1) both}
   .collection img{animation:artwork-drift 16s ease-in-out infinite alternate}
   .collection article:nth-child(2) img{animation-delay:-5s;animation-duration:19s}
   .collection article:nth-child(3) img{animation-delay:-9s;animation-duration:21s}
@@ -125,10 +176,6 @@ header nav a{text-underline-offset:.45em}
   .motion-label{font-size:.84rem;cursor:pointer}
   .motion-control{accent-color:var(--lilac);vertical-align:middle}
   .motion-control:checked ~ .gallery img{animation-play-state:paused}
-}
-@keyframes mark-entrance{
-  from{opacity:.15;transform:translateY(.9rem) scale(.93)}
-  to{opacity:1;transform:translateY(0) scale(1)}
 }
 @keyframes artwork-drift{
   from{transform:scale(1.02)}
