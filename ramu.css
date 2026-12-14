@@ -72,12 +72,16 @@ header nav a{text-underline-offset:.45em}
   place-items:center;
 }
 .hero-slides h1 {
+  z-index:1;
+  mix-blend-mode:screen;
+  pointer-events:none;
   width:min(96vw, 36rem);
   height:min(78vw, 27rem);
   position:relative;
   overflow:hidden;
 }
 .hero-slides .mark {
+  filter:grayscale(1) contrast(5);
   position:absolute;
   top:50%;
   height:auto;
@@ -95,10 +99,12 @@ header nav a{text-underline-offset:.45em}
 .hero-canvas{object-position:center 15%}
 .hero-pause,.hero-pause-label{display:none}
 @media(prefers-reduced-motion:no-preference){
-  .hero-scene{animation:hero-frame 24s infinite both}
-  .hero-mural{animation-delay:5s}
-  .hero-ceramics{animation-delay:11s}
-  .hero-canvas{animation-delay:17s}
+  .hero-scene {
+    animation:hero-frame 12s infinite both, handheld 4.8s ease-in-out infinite alternate;
+  }
+  .hero-mural { animation-delay:2.5s, -1.2s; }
+  .hero-ceramics { animation-delay:5.5s, -3.1s; }
+  .hero-canvas { animation-delay:8.5s, -.4s; }
   .hero-pause:checked ~ .hero-slides .hero-scene{animation-play-state:paused}
   .hero-pause{
     display:block;
@@ -123,9 +129,16 @@ header nav a{text-underline-offset:.45em}
   .hero-pause:checked + .hero-pause-label::after{content:" ✓"}
 }
 @keyframes hero-frame {
-  0% { opacity:0; transform:scale(1); }
+  0%, 31%, 100% { opacity:0; }
   6%, 25% { opacity:1; }
-  31%, 100% { opacity:0; transform:scale(1.075); }
+}
+@keyframes handheld {
+  0%   { transform:translate(-1%, .6%) rotate(-.28deg) scale(1.055); }
+  17%  { transform:translate(-.6%, -.15%) rotate(.07deg) scale(1.063); }
+  32%  { transform:translate(-.24%, .12%) rotate(-.12deg) scale(1.069); }
+  58%  { transform:translate(.48%, -.7%) rotate(.19deg) scale(1.083); }
+  73%  { transform:translate(.32%, -.48%) rotate(-.05deg) scale(1.078); }
+  100% { transform:translate(1.1%, .4%) rotate(.24deg) scale(1.09); }
 }
 .explore {
   position:absolute;
