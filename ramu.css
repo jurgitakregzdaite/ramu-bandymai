@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,500&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&display=swap');
 :root{--olive:#706035;--paper:#fbf8ef;--cream:#f1e9d7;--sand:#e7dbc1;--serif:"Cormorant Garamond",Georgia,serif;--lilac:#795f8b;--pale-lilac:#eee7f2;--text:var(--serif)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -228,3 +228,22 @@ header nav a{text-underline-offset:.45em}
 }
 
 .collection h3 { text-transform: uppercase; letter-spacing: .05em; }
+
+/* Visoms skiltims taikomas vienodas kursyvas. */
+main, footer, dialog { font-family:var(--text); font-synthesis: none; }
+main :is(h1,h2,h3):not(#titulas), main .lead h1, main .cover h1,
+main .process h3, main .collection h3, main .plates h2,
+#kuryba :is(h2,h3), #kuryba .prose h2, main .plates i {
+  font-style:italic;
+  font-weight:500;
+}
+main .lead h1 span {display:block; text-wrap:balance; font-weight:400;}
+main .lead h1 {max-width:min(100%,24em);overflow-wrap:break-word}
+main :is(p,li), main .note {font-style:normal;text-wrap:pretty}
+main .process div p,main .plates p,main .ask,main .sign,
+main .link,main .explore,#kuryba a {font-style:italic;font-weight:500}
+main .collection h3, #kuryba .prose h3 {text-transform:none;letter-spacing:normal}
+#kuryba .prose h3 {font-size:clamp(1.6rem,2.1vw,2.1rem);margin:1.55rem 0 .75rem}
+#kuryba .prose .sign {margin:1.4rem 0 0}
+#kuryba .prose .sign + a {margin-top:1rem}
+.contact p,.lessons p {max-width:48ch;margin-inline:auto}
