@@ -4,8 +4,13 @@ main{display:block;margin:0 1.5vw;background:#f0e9df;text-align:center}
 .lead img{position:absolute;inset:0;height:100%;object-position:center 30%;z-index:-1}
 .lead h1{padding:1.35em .85em;text-align:left;background:#f0e9df;border:1px solid;font:400 clamp(1.65rem,2.65vw,3.8rem)/1.3 var(--serif)}
 .lead em{display:block}
-.process{background:linear-gradient(125deg,#ede5d9,#e7dcc9 75%,#f0e9df);padding:7% 6%}
-.keramika .process{background:#f9f4e9}
+.process{
+  padding:7% 6%;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22420%22%20height%3D%22420%22%3E%3Cfilter%20id%3D%22paper%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.019%22%20numOctaves%3D%225%22%20stitchTiles%3D%22stitch%22%20result%3D%22wash%22%2F%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.58%20.76%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22wash%22%20operator%3D%22arithmetic%22%20k2%3D%22.68%22%20k3%3D%22.32%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.24%200%200%200%200%20.18%200%200%200%200%20.08%20.36%20.36%20.36%200%20-.36%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23paper)%22%2F%3E%3C%2Fsvg%3E") repeat,
+    radial-gradient(ellipse at 32% 26%,#f2e7cf99,transparent 65%),
+    linear-gradient(125deg,#d9c9aa,#e6d9bb 62%,#d1c5a6);
+}
 .process div{width:min(83%,60rem);padding:4% 2%;margin:0 auto 6%;border:1px solid}
 h2{font-size:clamp(2.35rem,4.7vw,6rem);font-weight:400}
 .process div p,.plates p,.ask{font-size:clamp(1.35rem,2vw,2.6rem);line-height:1.32;font-style:italic;text-wrap:balance;margin:1rem auto 0}
