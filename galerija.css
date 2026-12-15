@@ -4,8 +4,14 @@ main{display:block;margin:0 1.5vw;background:#f0e9df;text-align:center}
 .lead img{position:absolute;inset:0;height:100%;object-position:center 30%;z-index:-1}
 .lead h1{padding:1.35em .85em;text-align:left;background:#f0e9df;border:1px solid;font:400 clamp(1.65rem,2.65vw,3.8rem)/1.3 var(--serif)}
 .lead em{display:block}
-.process{padding:7% 6%;background:#32483e;color:#fbf8ef}
-.process div{width:min(83%,60rem);padding:4% 2%;margin:0 auto 6%;border:1px solid #d6c69f99}
+.process{
+  padding:7% 6%;
+  background:
+    radial-gradient(ellipse 75% 85% at 16% 12%,#f2eade 0%,transparent 100%),
+    radial-gradient(ellipse 68% 80% at 87% 90%,#efe6d8 0%,transparent 100%),
+    linear-gradient(118deg,#e7dccb,#e2d5c1 57%,#e9dfcf);
+}
+.process div{width:min(83%,60rem);padding:4% 2%;margin:0 auto 6%;border:1px solid}
 h2{font-size:clamp(2.35rem,4.7vw,6rem);font-weight:400}
 .process div p,.plates p,.ask{font-size:clamp(1.35rem,2vw,2.6rem);line-height:1.32;font-style:italic;text-wrap:balance;margin:1rem auto 0}
 .process ol,.plates ul{margin:0;padding:0;list-style:none}
