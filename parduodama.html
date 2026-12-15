@@ -10,16 +10,19 @@
 <link rel="stylesheet" href="parduotuve.css">
 <link rel="stylesheet" href="meniu.css?v=5links">
 <style>
-.cover .choices{position:absolute;bottom:7%;width:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem 2rem}
-.cover .choices a{position:static}
-#pamokos{margin:0 7vw;padding:clamp(2rem,5vw,5rem) 0;border-top:1px solid #fbf8ef66}
-#pamokos h2{font-size:clamp(2.3rem,4vw,4rem)}
-#pamokos .note{max-width:52ch;margin-top:.6rem}
-#pamokos .catalog>div{display:flex;flex-direction:column;align-items:center}
-#pamokos img{aspect-ratio:3/2}
-#pamokos h3{font:italic 500 clamp(1.9rem,2.7vw,3rem)/1.2 var(--serif);margin-top:1.4rem}
-#pamokos .ask{margin-top:auto}
-@media(max-width:720px){#pamokos{margin:0 4vw}.cover .choices{gap:.4rem 1rem;font-size:1rem}.cover{min-height:max(21rem,48svh)}}
+#kuriniai [hidden]{display:none}
+.filters:not([hidden]){flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;justify-content:safe center}
+.filters button{min-height:44px}
+@media(max-width:500px){
+  .filters:not([hidden]){gap:1vw;justify-content:space-between}
+  .filters button{padding:.35rem .2rem;letter-spacing:.025em;font-size:clamp(.75rem,3.55vw,.9rem);text-transform:none}
+}
+#pamoku-sarasas .note{max-width:52ch}
+#pamoku-sarasas .catalog>div{display:flex;flex-direction:column;align-items:center}
+#pamoku-sarasas img{aspect-ratio:3/2}
+#pamoku-sarasas h2{font:italic 500 clamp(1.9rem,2.7vw,3rem)/1.2 var(--serif);margin-top:1.4rem}
+#pamoku-sarasas .ask{margin-top:auto}
+
 </style>
 </head>
 <body>
@@ -28,14 +31,16 @@
   <section class="cover">
     <h1>Parduodama</h1>
     <p>Tapyba ir keramika</p>
-    <div class="choices"><a href="#kuriniai">Peržiūrėti kūrinius ↓</a><a href="#pamokos">Pamokų užsakymai ↓</a></div>
+    <a href="#kuriniai">Peržiūrėti kūrinius ↓</a>
   </section>
-  <section id="kuriniai" aria-label="Kūrinių katalogas">
-    <div class="filters" role="group" aria-label="Kūrinio rūšis" hidden>
+  <section id="kuriniai" aria-label="Kūriniai ir pamokos">
+    <div class="filters" role="group" aria-label="Katalogo kategorijos" hidden>
       <button aria-pressed="true" data-filter="">Visi kūriniai</button>
       <button aria-pressed="false" data-filter="Tapyba">Tapyba</button>
       <button aria-pressed="false" data-filter="Keramika">Keramika</button>
+      <button id="pamokos" aria-pressed="false" data-filter="Pamokos">Pamokos</button>
     </div>
+    <div id="darbai">
     <p class="note">Kainos orientacinės. Jei kuris nors kūrinys jums patiko, parašykite man. Dėl kainos ir pristatymo sutarsime el. paštu.</p>
     <div class="catalog">
     <article data-kind="Tapyba">
@@ -79,23 +84,23 @@
       <a class="ask" href="mailto:ramu@gmail.com?subject=D%C4%97l%20k%C5%ABrinio%20%E2%80%9E%C5%A0alavij%C5%B3%20sodas%E2%80%9C&amp;body=Sveiki%2C%20Ramune%2C%0D%0A%0D%0ANor%C4%97%C4%8Diau%20%C4%AFsigyti%20k%C5%ABrin%C4%AF%20%E2%80%9E%C5%A0alavij%C5%B3%20sodas%E2%80%9C.%20Ar%20jis%20dar%20laisvas%3F%20Domina%20jo%20matmenys%2C%20galutin%C4%97%20kaina%20ir%20pristatymo%20galimyb%C4%97s.%0D%0A%0D%0AA%C4%8Di%C5%AB!">Pasiteirauti apie kūrinį</a>
     </article>
     </div>
-  </section>
-  <section id="pamokos" aria-labelledby="pamoku-antraste">
-    <h2 id="pamoku-antraste">Pamokų užsakymai</h2>
+    </div>
+    <div id="pamoku-sarasas" hidden>
     <p class="note">Kviečiu į Širvintas kurti dviese arba grupėje. Pasirinkite pamoką ir parašykite, kiek jūsų bus ir kada norėtumėte atvykti. Dėl laiko ir kainos susitarsime el. paštu.</p>
     <div class="catalog">
       <div>
         <img loading="lazy" src="images/drobe-85553bbc.webp" alt="Melsvi vilkdalgio žiedlapiai ant drobės">
-        <h3>Tapybos pamoka</h3>
+        <h2>Tapybos pamoka</h2>
         <p class="description">Kartu išsirinksime, ką tapyti. Parodysiu, kaip maišyti spalvas ir potėpiais perteikti šviesą bei šešėlį.</p>
         <a class="ask" href="mailto:ramu@gmail.com?subject=Registracija%20%C4%AF%20tapybos%20pamok%C4%85&amp;body=Sveiki%2C%20Ramune%2C%0D%0A%0D%0Anor%C4%97%C4%8Diau%20u%C5%BEsisakyti%20tapybos%20pamok%C4%85%20%C5%A0irvintose.%20Kada%20gal%C4%97tume%20susitikti%20ir%20kiek%20kainuot%C5%B3%20pamoka%3F%0D%0A%0D%0AA%C4%8Di%C5%AB!">Užsisakyti tapybos pamoką</a>
       </div>
       <div>
         <img loading="lazy" src="images/keramikos-ornamentas.webp" alt="Gėlės ornamentas raižomas molyje">
-        <h3>Keramikos pamoka</h3>
+        <h2>Keramikos pamoka</h2>
         <p class="description">Iš molio gabalėlio nulipdysime dubenėlį. Parodysiu, kaip jo paviršiuje išraižyti savą raštą.</p>
         <a class="ask" href="mailto:ramu@gmail.com?subject=Registracija%20%C4%AF%20keramikos%20pamok%C4%85&amp;body=Sveiki%2C%20Ramune%2C%0D%0A%0D%0Anor%C4%97%C4%8Diau%20u%C5%BEsisakyti%20keramikos%20pamok%C4%85%20%C5%A0irvintose.%20Kada%20gal%C4%97tume%20susitikti%20ir%20kiek%20kainuot%C5%B3%20pamoka%3F%0D%0A%0D%0AA%C4%8Di%C5%AB!">Užsisakyti keramikos pamoką</a>
       </div>
+    </div>
     </div>
   </section>
 </main>
@@ -115,6 +120,8 @@
   for (const button of filters.querySelectorAll('button')) {
     button.addEventListener('click', () => {
       const kind = button.dataset.filter;
+      document.getElementById('darbai').hidden = kind === 'Pamokos';
+      document.getElementById('pamoku-sarasas').hidden = kind !== 'Pamokos';
       for (const option of filters.querySelectorAll('button')) {
         option.setAttribute('aria-pressed', String(option === button));
       }
@@ -123,6 +130,8 @@
       }
     });
   }
+
+  if (location.hash === '#pamokos') document.getElementById('pamokos').click();
 
   const viewer = document.querySelector('dialog');
   for (const link of document.querySelectorAll('.photo')) {
