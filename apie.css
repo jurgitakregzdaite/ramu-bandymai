@@ -1,57 +1,13 @@
-body {
-  background: #726135;
-  color: #333425;
-}
-header {
-  flex-direction: column;
-  gap: .75rem;
-  padding: 2rem 1rem 1.4rem;
-}
-header .header-wordmark {
-  position: static;
-  font-size: clamp(1.38rem, 2.3vw, 2rem);
-}
-main {
-  display: block;
-  margin-inline: 1.5vw;
-  background: #f1eae0;
-}
-main img { height: auto; }
-main a {
-  display: inline-block;
-  margin-top: 1.4rem;
-  font-size: 1.24rem;
-  font-style: italic;
-}
-main a:hover, footer a:hover { text-decoration-thickness: 2px; }
-.opening {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: clamp(34rem, 80svh, 65vw);
-  display: flex;
-  align-items: flex-end;
-  padding: 3.2%;
-}
-.opening img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  object-position: 50% 43%;
-  z-index: -1;
-}
-.caption {
-  background: #f1eae0;
-  border: 1px solid;
-  width: min(47%, 38rem);
-  padding: clamp(1.8rem, 3.5vw, 4rem) 3vw;
-}
-.caption h1, .paintings h2, .portrait h3 {
+#kuryba { background:#f1eae0; color:#333425; text-align:left; }
+#kuryba img { height:auto; }
+#kuryba a { display:inline-block; margin-top:1.4rem; font-size:1.24rem; font-style:italic; }
+#kuryba a:hover { text-decoration-thickness:2px; }
+#kuryba .prose h2, .paintings h2, .portrait h3 {
   font: 400 clamp(2rem, 3vw, 3.6rem)/1.18 var(--serif);
   text-wrap: balance;
   margin: 0;
 }
-.caption p, .portrait p { margin-top: 1.2rem; }
+.prose h2 + p, .portrait p { margin-top: 1.2rem; }
 .letter, .portrait {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -79,7 +35,8 @@ main a:hover, footer a:hover { text-decoration-thickness: 2px; }
   transform: rotate(7deg);
 }
 .prose { max-width: 46ch; }
-.prose h2 {
+.prose h3 {
+  margin-top:2rem;
   font: 500 1.23rem/1.4 var(--serif);
   text-transform: uppercase;
   letter-spacing: .12em;
@@ -97,20 +54,8 @@ main a:hover, footer a:hover { text-decoration-thickness: 2px; }
 .shore { width: 88%; margin: 4vw auto 0; }
 .portrait { padding: 7% 9%; }
 .portrait h3 { font-size: clamp(1.9rem, 2.65vw, 3.4rem); }
-footer {
-  color: var(--paper);
-  padding: 3rem 1rem;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem 3rem;
-}
+
 @media (prefers-reduced-motion: no-preference) {
-  .opening img { animation: settle 4.8s ease-out; }
-  @keyframes settle {
-    from { transform: scale(1.065) translateX(.7%); }
-    to { transform: scale(1); }
-  }
   @supports (animation-timeline: view()) {
     .album, .prose, .shore, .portrait {
       animation: reveal linear both;
@@ -124,10 +69,6 @@ footer {
   }
 }
 @media (max-width: 800px) {
-  header { padding-block: 1.25rem; }
-  .opening { display: block; min-height: 0; padding: 0; }
-  .opening img { position: static; aspect-ratio: 1/1; height: auto; object-position: 60% center; }
-  .caption { position: relative; width: 90%; margin: -12% auto 2rem; padding: 1.5rem; }
   .letter, .portrait { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 7%; }
   .album { width: min(90%, 24rem); margin: auto; }
   .prose { margin: auto; }
