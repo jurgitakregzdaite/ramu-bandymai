@@ -1,0 +1,6 @@
+body header{flex-direction:column;gap:.75rem;padding:1.75rem 1rem 1.35rem}
+body header .header-wordmark{position:static;font-size:clamp(1.38rem,2.3vw,2rem)}
+body header nav{gap:.35rem clamp(.8rem,2vw,2.2rem)}
+@media(max-width:930px){body header nav{font-size:.77rem;letter-spacing:.065em}}
+@media(max-width:740px){body header nav{display:grid;grid-template-columns:repeat(2,auto);gap:.25rem 1.5rem;text-align:center}body header nav a{padding:.25rem 0}}
+@media(max-width:355px){body header nav{gap:.2rem .7rem;font-size:.68rem}}
